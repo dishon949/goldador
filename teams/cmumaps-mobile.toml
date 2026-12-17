@@ -1,0 +1,21 @@
+name = "CMU Maps Mobile"
+description = "Mobile app for CMU Maps."
+website = ""
+server = "mobile.cmumaps.com"
+local-redirects = ["https://local.cmumaps.com"]
+
+[[repos]]
+name = "cmumaps-mobile"
+description = "Mobile app for CMU Maps"
+
+[[membership]]
+timeframe = "2026-2027"
+leads = ["Yuxiang-Huang"]
+
+[[membership.members]]
+github-username = "Yuxiang-Huang"
+title = "Developer"
+
+[[membership.members]]
+github-username = "Wunwan"
+title = "Designer"

@@ -16,9 +16,16 @@ A brief description of the team.
 """
 
 # The website and server are not required until the team is ready to deploy.
-# Omit the https:// prefix for the website and server.
+# Omit the https:// prefix. With OIDC left on, omitting the server creates
+# only the local client. Dev, staging, and prod clients are created once the
+# server is set. An empty website uses "+" as the root URL.
 website = "your-team-website.com"
 server = "your-team-server.com"
+
+# Optional extra full origins for the local OIDC client only (scheme + host).
+# Each entry is added as a web origin and the standard
+# /api/auth/.../callback/keycloak redirect URIs alongside http://localhost.
+# local-redirects = ["https://local.example.com"]
 
 # Set the `create-oidc-clients` field to `false` if the team does not need OIDC
 # clients. OIDC clients are necessary if you want to use ScottyLabs' auth system!

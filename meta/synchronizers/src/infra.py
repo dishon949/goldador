@@ -53,22 +53,6 @@ LEGACY_DATA = {
         "website": "collegecart.org",
         "server": "collegecart.org",
     },
-    "cmustudy": {
-        "name": "CMU Study",
-        "description": "The CMU Study team.",
-        "members": {
-            "andrew_ids": ["annadavi"],
-            "github_usernames": [],
-        },
-        "admins": {
-            "andrew_ids": ["annadavi"],
-            "github_usernames": [],
-        },
-        "repos": [],
-        "create_oidc_clients": True,
-        "website": "study.scottylabs.org",
-        "server": "study.scottylabs.org",
-    },
 }
 
 
@@ -105,6 +89,7 @@ class TeamData(BaseModel):
     create_oidc_clients: bool
     website: str | None = None
     server: str | None = None
+    local_redirects: list[str] = []
 
 
 class TeamMembersData(BaseModel):
@@ -173,6 +158,7 @@ class InfraSynchronizer(AbstractSynchronizer):
                 "create_oidc_clients": team.create_oidc_clients,
                 "website": team.website,
                 "server": team.server,
+                "local_redirects": team.local_redirects,
             }
             teams_data[team_slug] = TeamData.model_validate(entry)
 
